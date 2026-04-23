@@ -379,7 +379,7 @@ class PKey:
             hashy = sha256(bytes(self))
             hash_name = hashy.name.upper()
             b64ed = encodebytes(hashy.digest())
-            cleaned = u(b64ed).rstrip("=").strip()
+            cleaned = u(b64ed).strip().rstrip("=")
             return f"{hash_name}:{cleaned}"
 
     @property
