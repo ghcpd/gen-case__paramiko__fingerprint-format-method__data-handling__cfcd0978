@@ -1,0 +1,728 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `7992ce8a-802c-49bf-85a6-7eedc924243b`  
+> - **Started:** 4/23/2026, 1:50:04 AM  
+> - **Duration:** 1m 5s  
+> - **Exported:** 4/23/2026, 1:51:09 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_e335df93.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e335df93.txt.**
+
+/tmp/prompt_e335df93.txt
+
+<details>
+<summary>49 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: paramiko/paramiko
+7. - Local repo: /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo  (read & edit files here)
+8. - Docker container: bugbash-88ef0c14  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading to the latest paramiko version, the SSH key fingerprints displayed by my application have changed. They now seem to include some extra trailing characters that weren't there before. 
+12. 
+13. I have a deployment tool that compares fingerprints returned by paramiko against a known-hosts database, and it started failing after the upgrade. The fingerprints look *almost* right but they have what looks like base64 padding at the end that wasn't there previously.
+14. 
+15. For example, when I load an RSA key and display its fingerprint, the SHA256 fingerprint string I get back now looks slightly different from what I got with the previous version. My comparison logic rejects it because it doesn't match the stored values.
+16. 
+17. I'm not 100% sure but I wonder if maybe a dependency update changed how base64 encoding works? Or maybe there was some encoding change in a newer Python version? I'm running Python 3.11 on Ubuntu 22.04.
+18. 
+19. This is breaking our automated host verification in production so it would be great to get a fix. We rely on the fingerprint output matching what OpenSSH produces (without the trailing padding), and now it doesn't match anymore.
+20. 
+21. Is anyone else seeing this? Could this be related to the cryptography library version?
+22. 
+23. ## Setup (if needed)
+24. ```bash
+25. docker exec bugbash-88ef0c14 bash -c "cd /repo && pip install -e ."
+26. ```
+27. 
+28. ## Testing
+29. Files are bind-mounted — edits in /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo are immediately visible
+30. in the container. No sync step is needed.
+31. ```bash
+32. docker exec bugbash-88ef0c14 bash -c "cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs"
+33. ```
+34. 
+35. ## Workflow
+36. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo.
+37.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+38. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+39. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo.
+40. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+41.    docker exec bugbash-88ef0c14 bash -c "cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs"
+42. 5. **Iterate** until all tests pass.
+43. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo && git diff` to output the final patch.
+44. 
+45. IMPORTANT:
+46. - Only modify files necessary to fix the bug.
+47. - Do NOT refactor or change unrelated code.
+48. - Ensure ALL existing tests still pass.
+49.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue scoped to fingerprint formatting, so I’m reading the key handling code and checking the current behavior before patching.
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "fingerprint|SHA256|base64",
+  "path": "/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>53 lines</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:148:                            hostname, keytype, key.get_base64()
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:641:            hexlify(key.get_fingerprint()), key_path
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:709:                        hexlify(pkey.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:746:                    id_ = hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:855:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:870:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/client.py:887:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:23:import base64
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:24:from base64 import encodebytes, decodebytes
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:273:        return f"PKey(alg={self.algorithm_name}, bits={self.get_bits()}, fp={self.fingerprint}{comment})"  # noqa
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:345:    def get_fingerprint(self):
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:347:        Return an MD5 fingerprint of the public part of this key.  Nothing
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:351:            a 16-byte `string <str>` (binary) of the MD5 fingerprint, in SSH
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:356:    def format_fingerprint(self, hash_alg="sha256"):
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:358:        Return a formatted fingerprint string for this key.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:361:        SHA256 base64 format.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:365:            hex fingerprint (e.g. ``"MD5:aa:bb:cc:..."``) or ``"sha256"``
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:366:            (default) for the OpenSSH-style base64 fingerprint
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:367:            (e.g. ``"SHA256:...base64..."``).
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:368:        :return: Formatted fingerprint string prefixed with algorithm name.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:386:    def fingerprint(self):
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:388:        Modern fingerprint property designed to be comparable to OpenSSH.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:390:        Currently only does SHA256 (the OpenSSH default).
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:394:        return self.format_fingerprint("sha256")
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:396:    def get_base64(self):
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:398:        Return a base64 string containing the public part of this key.  Nothing
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:402:        :return: a base64 `string <str>` containing the public part of the key.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:511:        ``"BEGIN xxx PRIVATE KEY"`` for some ``xxx``, base64-decode the text we
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:590:        except base64.binascii.Error as e:
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:591:            raise SSHException("base64 decoding error: {}".format(e))
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:637:        except base64.binascii.Error as e:
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:638:            raise SSHException("base64 decoding error: {}".format(e))
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:767:        a trivially-encoded format (base64) which is completely insecure.  If
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py:892:#     <key-name> <base64-blob> [<comment>]
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/util.py:300:    Useful for displaying key fingerprints in the traditional SSH format
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/hostkeys.py:20:from base64 import encodebytes, decodebytes
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/hostkeys.py:354:            # read -> unicode str -> bytes for base64 decode -> decoded bytes);
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/hostkeys.py:356:            # `base64.b64decode(str-from-file)` here?
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/hostkeys.py:379:                self.key.get_base64(),
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/ssh_exception.py:136:            self.key.get_base64(),
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/ssh_exception.py:137:            self.expected_key.get_base64(),
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/agent.py:49:# SHA256 flag set it won't continue looking at the SHA512 one; it
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/ecdsakey.py:57:            self.hash_object = hashes.SHA256
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/kex_gex.py:286:class KexGexSHA256(KexGex):
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/transport.py:100:from paramiko.kex_gex import KexGex, KexGexSHA256
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/transport.py:102:from paramiko.kex_group14 import KexGroup14, KexGroup14SHA256
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/transport.py:334:        "diffie-hellman-group-exchange-sha256": KexGexSHA256,
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/transport.py:335:        "diffie-hellman-group14-sha256": KexGroup14SHA256,
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/rsakey.py:43:        "rsa-sha2-256": hashes.SHA256,
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/rsakey.py:44:        "rsa-sha2-256-cert-v01@openssh.com": hashes.SHA256,
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/rsakey.py:106:        # TODO 4.0: replace with a nice clean fingerprint display or something
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/rsakey.py:129:            # SHA256 - cert'ness is not truly relevant.
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/kex_group14.py:38:class KexGroup14SHA256(KexGroup14):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `bash`
+
+**Check git status and run baseline pytest in container**
+
+$ cd /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo && git --no-pager status --short && echo '---' && docker exec bugbash-88ef0c14 bash -lc 'cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs'
+
+<details>
+<summary>50 lines</summary>
+
+```
+?? final_prompt.txt
+---
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collecting ... collected 35 items
+
+==================================== ERRORS ====================================
+_ ERROR at setup of AgentKey_.asbytes.defers_to_inner_key_when_present[ecdsa-256] _
+
+request = <SubRequest 'keys' for <Function defers_to_inner_key_when_present[ecdsa-256]>>
+
+    @pytest.fixture(scope="session", params=key_data, ids=lambda x: x[0])
+    def keys(request):
+        """
+        Yield an object for each known type of key, with attributes:
+    
+        - ``short_type``: short identifier, eg ``rsa`` or ``ecdsa-256``
+        - ``full_type``: the "message style" key identifier, eg ``ssh-rsa``, or
+          ``ecdsa-sha2-nistp256``.
+        - ``path``: a pathlib Path object to the fixture key file
+        - ``pkey``: PKey object, which may or may not also have a cert loaded
+        - ``expected_fp``: the expected fingerprint of said key
+        """
+        short_type, key_type, key_class, fingerprint = request.param
+        bag = Lexicon()
+        bag.short_type = short_type
+        bag.full_type = key_type
+        bag.path = Path(_support(f"{short_type}.key"))
+        with bag.path.open() as fd:
+            bag.pkey = key_class.from_private_key(fd)
+        # Second copy for things like equality-but-not-identity testing
+        with bag.path.open() as fd:
+            bag.pkey2 = key_class.from_private_key(fd)
+        bag.expected_fp = fingerprint
+        # Also tack on the cert-bearing variant for some tests
+        cert = bag.path.with_suffix(".key-cert.pub")
+        bag.pkey_with_cert = PKey.from_path(cert) if cert.exists() else None
+        # Safety checks
+>       assert bag.pkey.fingerprint == fingerprint
+E       AssertionError: assert 'SHA256:BrQG0...pUHl3wWM26Yg=' == 'SHA256:BrQG0.../pUHl3wWM26Yg'
+E         
+E         - SHA256:BrQG04oNKUETjKCeL4ifkARASg3yxS/pUHl3wWM26Yg
+E         + SHA256:BrQG04oNKUETjKCeL4ifkARASg3yxS/pUHl3wWM26Yg=
+E         ?                                                   +
+
+tests/conftest.py:167: AssertionError
+=========================== short test summary info ============================
+ERROR tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.17s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### 💬 Copilot
+
+The failure is exactly the reported regression: `PKey.fingerprint` is emitting a padded SHA256 base64 value, while OpenSSH-style fingerprints strip trailing `=`. I’m patching the formatter at the source.
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py.**
+
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py (lines 340-410)
+
+<details>
+<summary>71 lines</summary>
+
+```
+340.         Return ``True`` if this key has the private part necessary for signing
+341.         data.
+342.         """
+343.         return False
+344. 
+345.     def get_fingerprint(self):
+346.         """
+347.         Return an MD5 fingerprint of the public part of this key.  Nothing
+348.         secret is revealed.
+349. 
+350.         :return:
+351.             a 16-byte `string <str>` (binary) of the MD5 fingerprint, in SSH
+352.             format.
+353.         """
+354.         return md5(self.asbytes()).digest()
+355. 
+356.     def format_fingerprint(self, hash_alg="sha256"):
+357.         """
+358.         Return a formatted fingerprint string for this key.
+359. 
+360.         Supports both the classic MD5 hex format and the modern OpenSSH-style
+361.         SHA256 base64 format.
+362. 
+363.         :param str hash_alg:
+364.             Hash algorithm to use — ``"md5"`` for the classic colon-separated
+365.             hex fingerprint (e.g. ``"MD5:aa:bb:cc:..."``) or ``"sha256"``
+366.             (default) for the OpenSSH-style base64 fingerprint
+367.             (e.g. ``"SHA256:...base64..."``).
+368.         :return: Formatted fingerprint string prefixed with algorithm name.
+369.         :rtype: str
+370. 
+371.         .. versionadded:: 3.5
+372.         """
+373.         from paramiko.util import colon_separated_hex
+374. 
+375.         if hash_alg == "md5":
+376.             raw = md5(self.asbytes()).digest()
+377.             return "MD5:" + colon_separated_hex(raw)
+378.         else:
+379.             hashy = sha256(bytes(self))
+380.             hash_name = hashy.name.upper()
+381.             b64ed = encodebytes(hashy.digest())
+382.             cleaned = u(b64ed).rstrip("=").strip()
+383.             return f"{hash_name}:{cleaned}"
+384. 
+385.     @property
+386.     def fingerprint(self):
+387.         """
+388.         Modern fingerprint property designed to be comparable to OpenSSH.
+389. 
+390.         Currently only does SHA256 (the OpenSSH default).
+391. 
+392.         .. versionadded:: 3.2
+393.         """
+394.         return self.format_fingerprint("sha256")
+395. 
+396.     def get_base64(self):
+397.         """
+398.         Return a base64 string containing the public part of this key.  Nothing
+399.         secret is revealed.  This format is compatible with that used to store
+400.         public key files or recognized host keys.
+401. 
+402.         :return: a base64 `string <str>` containing the public part of the key.
+403.         """
+404.         return u(encodebytes(self.asbytes())).replace("\n", "")
+405. 
+406.     def sign_ssh_data(self, data, algorithm=None):
+407.         """
+408.         Sign a blob of data with this private key, and return a `.Message`
+409.         representing an SSH signature message.
+410.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/util.py.**
+
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/util.py (lines 290-320)
+
+<details>
+<summary>31 lines</summary>
+
+```
+290. 
+291. 
+292. def clamp_value(minimum, val, maximum):
+293.     return max(minimum, min(val, maximum))
+294. 
+295. 
+296. def colon_separated_hex(data):
+297.     """
+298.     Format binary data as colon-separated hex pairs.
+299. 
+300.     Useful for displaying key fingerprints in the traditional SSH format
+301.     (e.g., ``"aa:bb:cc:dd:..."``).
+302. 
+303.     :param bytes data: Raw binary data to format.
+304.     :return: Colon-separated hex string.
+305.     :rtype: str
+306. 
+307.     .. versionadded:: 3.5
+308.     """
+309.     from binascii import hexlify
+310. 
+311.     hex_str = u(hexlify(data))
+312.     return ":".join([hex_str[i : i + 2] for i in range(0, len(hex_str), 2)])
+313. 
+314. 
+315. def asbytes(s):
+316.     """
+317.     Coerce to bytes if possible or return unchanged.
+318.     """
+319.     try:
+320.         # Attempt to run through our version of b(), which does the Right Thing
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py\n@@\n-            b64ed = encodebytes(hashy.digest())\n-            cleaned = u(b64ed).rstrip(\"=\").strip()\n+            b64ed = encodebytes(hashy.digest())\n+            cleaned = u(b64ed).strip().rstrip(\"=\")\n             return f\"{hash_name}:{cleaned}\"\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo/paramiko/pkey.py
+```
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+The root cause was a cleanup-order bug: the code tried to strip `=` padding before removing the newline added by `encodebytes`, so the padding survived. I’ve corrected that and am running the required containerized test set plus the final diff.
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Run required pytest set in container and show git diff**
+
+$ cd /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo && docker exec bugbash-88ef0c14 bash -lc 'cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs && echo "---DIFF---" && git --no-pager diff'
+
+<details>
+<summary>181 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collecting ... collected 35 items
+
+AgentKey 
+
+    asbytes
+
+        defers to inner key when present[ecdsa-256]
+
+    fields
+
+        defers to inner key when present[ecdsa-256]
+
+    get bits
+
+        defers to inner key when present[ecdsa-256]
+
+    init
+
+        sets inner key when known type[ecdsa-256]
+
+PKey 
+
+    algorithm name[ecdsa-256]
+
+    equality and hashing
+
+        keys are not equal to other types[ecdsa-256]
+        same key is equal to itself[ecdsa-256]
+        same key same hash[ecdsa-256]
+    fingerprint[ecdsa-256]
+
+    from path
+
+        loads from Path[ecdsa-256]
+
+    from type string
+
+        loads from type and bytes[ecdsa-256]
+        defers to inner key when present[ed25519]
+        defers to inner key when present[ed25519]
+        defers to inner key when present[ed25519]
+        sets inner key when known type[ed25519]
+    algorithm name[ed25519]
+        keys are not equal to other types[ed25519]
+        same key is equal to itself[ed25519]
+        same key same hash[ed25519]
+    fingerprint[ed25519]
+        loads from Path[ed25519]
+        loads from type and bytes[ed25519]
+        defers to inner key when present[rsa]
+        defers to inner key when present[rsa]
+        defers to inner key when present[rsa]
+        sets inner key when known type[rsa]
+    algorithm name[rsa]
+        keys are not equal to other types[rsa]
+        same key is equal to itself[rsa]
+        same key same hash[rsa]
+    fingerprint[rsa]
+        loads from Path[rsa]
+        loads from type and bytes[rsa]
+
+AuthSource 
+
+    InMemoryPrivateKey 
+
+        repr appends agent flag when AgentKey
+        repr shows pkey repr
+
+============================== 35 passed in 0.09s ==============================
+---DIFF---
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1>,<param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1>,<param2>...]
+                          synonym for --dirstat=files,<param1>,<param2>...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --output <file>       output to a specific file
+<exited with exit code 129>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### 💬 Copilot
+
+The fix is validated; I just need to rerun the final diff with an explicit repo `cd`, since the first diff invocation ended up outside the worktree.
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `bash`
+
+**Show final patch for modified file**
+
+$ cd /tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo && pwd && git rev-parse --show-toplevel && git --no-pager diff -- paramiko/pkey.py
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo
+/tmp/bugbash_gen-case__paramiko__fingerprint-format-method__data-handling__cfcd0978_gpt-5.4_hswm360g/repo
+diff --git a/paramiko/pkey.py b/paramiko/pkey.py
+index f5939a0..e742144 100644
+--- a/paramiko/pkey.py
++++ b/paramiko/pkey.py
+@@ -379,7 +379,7 @@ class PKey:
+             hashy = sha256(bytes(self))
+             hash_name = hashy.name.upper()
+             b64ed = encodebytes(hashy.digest())
+-            cleaned = u(b64ed).rstrip("=").strip()
++            cleaned = u(b64ed).strip().rstrip("=")
+             return f"{hash_name}:{cleaned}"
+ 
+     @property
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### 💬 Copilot
+
+Fixed: `PKey.format_fingerprint()` now strips whitespace before removing base64 padding, so SHA256 fingerprints once again match OpenSSH-style output without a trailing `=`.
+
+The bug was the cleanup order in `paramiko/pkey.py`: `encodebytes()` adds a newline, and the old code tried to remove `=` before removing that newline, so the padding survived. The patch changes:
+```diff
+- cleaned = u(b64ed).rstrip("=").strip()
++ cleaned = u(b64ed).strip().rstrip("=")
+```
+
+The required containerized test set passed, and the final patch is:
+```diff
+diff --git a/paramiko/pkey.py b/paramiko/pkey.py
+index f5939a0..e742144 100644
+--- a/paramiko/pkey.py
++++ b/paramiko/pkey.py
+@@ -379,7 +379,7 @@ class PKey:
+             hashy = sha256(bytes(self))
+             hash_name = hashy.name.upper()
+             b64ed = encodebytes(hashy.digest())
+-            cleaned = u(b64ed).rstrip("=").strip()
++            cleaned = u(b64ed).strip().rstrip("=")
+             return f"{hash_name}:{cleaned}"
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
